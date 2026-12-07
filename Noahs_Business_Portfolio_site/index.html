@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Noah's Business Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a student's business journey told as a rocket launch
+   IDEA a launch-to-moon flight: ground and grass, then sky, then space, ending on the moon
+   PICTURE a fixed rocket on the left rail that climbs as you scroll; the sky darkens into stars
+   COLOUR sky #bfe6ff to deep blue #2c5aa0 to navy to black; accent rocket orange #f08a3c, button blue #4f6cf6
+   TYPE Lato 900 display + Lato text (Noah's own choice)
+   LAYOUT left flight rail (64px phone, 110px desktop); content to its right; image and text side by side, stacked under 760px */
+:root{color-scheme:light;--ink:#0d1b2a;--btn:#4f6cf6;--orange:#f08a3c;--rail:clamp(64px,9vw,120px)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;font:17px/1.65 Lato,system-ui,sans-serif;color:var(--ink);overflow-x:clip;background:#000}
+img{max-width:100%;display:block}
+h1,h2,h3{font-weight:900;line-height:1.1;letter-spacing:-.01em;margin:0;text-wrap:balance}
+h1{font-size:clamp(40px,7vw,76px)}
+h2{font-size:clamp(28px,4vw,40px);margin-bottom:22px}
+h3{font-size:21px;margin-bottom:8px}
+p{margin:0 0 14px;max-width:62ch}
+
+/* sky: one tall gradient behind the whole page */
+#sky{position:absolute;inset:0 0 auto 0;z-index:-2;background:linear-gradient(to top,#bfe6ff 0%,#bfe6ff 14%,#a9d8fb 30%,#5f97d8 44%,#2c5aa0 54%,#0e1e3d 66%,#03060f 78%,#000 100%)}
+#stars{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:0;transition:opacity .2s}
+#stars svg{width:100%;height:100%}
+
+main{position:relative;padding-left:var(--rail)}
+.sec{min-height:80vh;display:flex;flex-direction:column;justify-content:center;padding:clamp(56px,9vw,110px) max(5vw,18px) clamp(56px,9vw,110px) clamp(10px,3vw,40px);max-width:1180px;margin:0 auto;position:relative}
+.dark{color:#f2f5ff}
+.center{text-align:center}
+.center p{margin-inline:auto}
+
+/* hero */
+.hero{min-height:100svh;justify-content:flex-start;padding-top:clamp(40px,8vh,80px);padding-bottom:calc(max(22vh,120px) + 16px)}
+.hero h1{text-align:center}
+.tag{display:block;text-align:center;font-weight:700;margin-top:14px;font-size:18px;color:#25476e}
+.menu{display:grid;grid-template-columns:repeat(2,230px);justify-content:end;gap:14px;margin-top:clamp(28px,6vh,56px);position:relative;z-index:2}
+.menu a{display:inline-flex;align-items:center;justify-content:space-between;gap:16px;width:230px;min-height:50px;padding:6px 7px 6px 24px;background:#fff;border-radius:99px;text-decoration:none;color:var(--ink);font-weight:700;font-size:19px;box-shadow:0 4px 14px rgba(13,27,42,.12);transition:transform .18s,box-shadow .2s}
+.menu a i{width:38px;height:38px;border-radius:50%;background:var(--btn);display:grid;place-items:center;transition:transform .25s}
+.menu a i svg{width:20px;height:20px}
+.menu a:hover{transform:translateX(-6px);box-shadow:0 10px 24px rgba(79,108,246,.3)}
+.menu a:hover i{transform:rotate(-45deg)}
+.menu a:active{transform:scale(.97)}
+.ground{position:absolute;left:calc(-1 * var(--rail));right:-50vw;bottom:0;height:22vh;min-height:120px;pointer-events:none}
+.ground svg{width:100%;height:100%}
+.pad{position:absolute;left:calc(var(--rail) * -1 + 6px);bottom:calc(22vh - 16px);width:calc(var(--rail) - 12px);height:16px;background:#5c6b7a;border-radius:4px 4px 0 0}
+.hint{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);font-weight:700;font-size:14px;color:#fff;background:rgba(13,27,42,.55);padding:8px 16px;border-radius:99px;white-space:nowrap;z-index:2}
+
+/* split rows */
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(22px,4vw,48px);align-items:center}
+.shot{border-radius:14px;overflow:hidden;box-shadow:0 18px 40px -16px rgba(0,0,0,.45);transition:transform .35s}
+.shot:hover{transform:translateY(-4px) rotate(-.6deg)}
+.label{font-weight:700;font-size:18px;margin:-10px 0 14px;opacity:.85}
+
+/* DECA ring */
+.ring{width:min(280px,70vw);aspect-ratio:1;margin:0 auto;position:relative}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:26}
+.ring .bg{stroke:rgba(255,255,255,.18)}
+.ring .fg{stroke:#38b6ff;stroke-linecap:round;transition:stroke-dashoffset 1.4s cubic-bezier(.2,.8,.2,1)}
+.ring div{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
+.ring b{font-size:clamp(44px,8vw,58px);color:#7ee07a;line-height:1}
+.ring span{color:#7ee07a;font-weight:700;margin-top:4px}
+
+/* ICT */
+.chart{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:18px;padding:22px 22px 14px;margin-bottom:34px}
+.chart h3{margin-bottom:16px}
+.bars{display:grid;gap:12px}
+.bar{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr) 34px;gap:14px;align-items:center;font-size:15.5px}
+.bar .t{height:16px;background:rgba(255,255,255,.12);border-radius:8px;overflow:hidden}
+.bar .t i{display:block;height:100%;width:0;background:linear-gradient(90deg,#4f6cf6,#38b6ff);border-radius:8px;transition:width 1.1s cubic-bezier(.2,.8,.2,1)}
+.bar b{text-align:right;font-variant-numeric:tabular-nums}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 40px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.card{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:20px;transition:transform .25s,border-color .25s}
+.card:hover{transform:translateY(-4px);border-color:rgba(126,224,122,.6)}
+
+/* finale */
+.finale{min-height:90svh;justify-content:center}
+.status{font-size:clamp(17px,2vw,20px);opacity:.85;margin-top:-8px}
+.moon{width:min(460px,80vw);margin:20px auto 0;filter:drop-shadow(0 0 60px rgba(255,255,255,.25))}
+.gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px;margin-top:10px}
+.gallery figure{margin:0}
+.gallery figcaption{font-weight:700;margin-top:12px;font-size:17px}
+
+/* the flight rail */
+#rail{position:fixed;top:0;bottom:0;left:0;width:var(--rail);z-index:5;pointer-events:none}
+#path{position:absolute;left:50%;top:6vh;bottom:6vh;width:0;border-left:2px dashed rgba(13,27,42,.25);transition:border-color .3s}
+#trail{position:absolute;left:calc(50% - 3px);width:6px;bottom:6vh;border-radius:3px;background:linear-gradient(to top,rgba(240,138,60,0),rgba(240,138,60,.9))}
+#rocket{position:absolute;left:50%;width:calc(var(--rail) * .62);max-width:70px;transform:translate(-50%,-50%);will-change:top}
+#rocket svg{width:100%;display:block;overflow:visible}
+#flame{transform-origin:50% 0;transition:transform .12s}
+#stage{position:absolute;left:calc(100% - 2px);white-space:nowrap;font-size:12.5px;font-weight:700;background:#fff;color:var(--ink);padding:5px 11px;border-radius:99px;transform:translateY(-50%);box-shadow:0 4px 12px rgba(0,0,0,.18)}
+#rocketLabel{position:absolute;left:4px;top:8px;font-size:12px;font-weight:700;color:var(--ink);width:calc(var(--rail) - 8px);text-align:center;line-height:1.2}
+
+
+/* sticky top bar */
+#bar{position:fixed;top:0;left:0;right:0;z-index:10;display:flex;align-items:center;gap:14px;padding:10px max(3vw,14px);background:rgba(255,255,255,.82);backdrop-filter:blur(14px) saturate(1.5);-webkit-backdrop-filter:blur(14px) saturate(1.5);border-bottom:1px solid rgba(13,27,42,.08);transform:translateY(-110%);transition:transform .35s cubic-bezier(.2,.8,.2,1),background .4s,border-color .4s}
+#bar.show{transform:none}
+#bar.night{background:rgba(6,12,28,.78);border-color:rgba(255,255,255,.1)}
+#bar .home{font-weight:900;text-decoration:none;color:var(--ink);white-space:nowrap;display:flex;align-items:center;gap:8px;font-size:16px}
+#bar .home svg{width:22px;height:22px}
+#bar.night .home{color:#fff}
+#bar nav{display:flex;gap:4px;margin-left:auto;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+#bar nav::-webkit-scrollbar{display:none}
+#bar nav a{flex:none;text-decoration:none;font-weight:700;font-size:15px;color:var(--ink);padding:9px 15px;border-radius:99px;white-space:nowrap;transition:background .2s,color .2s}
+#bar nav a:hover{background:rgba(79,108,246,.12)}
+#bar nav a.on{background:var(--btn);color:#fff}
+#bar.night nav a{color:#dfe6ff}
+#bar.night nav a:hover{background:rgba(255,255,255,.12)}
+#bar.night nav a.on{background:var(--btn);color:#fff}
+@media(max-width:760px){#bar .home span{display:none}#bar{gap:8px}}
+@media(max-width:760px){
+  body{font-size:16px}
+  .split,.grid2,.grid3,.gallery{grid-template-columns:minmax(0,1fr)}
+  .split.rev .shot{order:-1}
+  .menu{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .menu a{font-size:14px;min-height:44px;padding:5px 5px 5px 12px;gap:4px}
+  .menu a i{width:32px;height:32px;flex:none}
+  .menu a i svg{width:16px;height:16px}
+  .hero h1{font-size:clamp(34px,10vw,44px)}
+  .menu a{width:100%}
+  .bar{grid-template-columns:minmax(0,1fr) 30px;grid-template-areas:"n v" "t t";gap:6px 10px}
+  .bar span{grid-area:n}.bar b{grid-area:v}.bar .t{grid-area:t}
+  #stage{display:none}
+  .hint{display:none}
+  .sec{min-height:0}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+<div id="sky"></div>
+<div id="stars" aria-hidden="true"><svg id="starSvg"></svg></div>
+
+<header id="bar" aria-label="Section menu">
+  <a class="home" href="#top"><svg viewBox="0 0 60 130" aria-hidden="true"><path d="M30 4 C44 18 46 40 46 62 L46 100 L14 100 L14 62 C14 40 16 18 30 4 Z" fill="#f4f1ea" stroke="#0d1b2a" stroke-width="4"/><path d="M30 4 C37 11 41 20 43 30 L17 30 C19 20 23 11 30 4 Z" fill="#f08a3c"/><circle cx="30" cy="50" r="8" fill="#2c5aa0"/></svg><span>Noah's Portfolio</span></a>
+  <nav id="barNav">
+    <a href="#about">About Me</a><a href="#website">Website</a><a href="#app">My App</a><a href="#deca">DECA</a><a href="#ict">Assessment</a><a href="#growth">Growth</a>
+  </nav>
+</header>
+<div id="rail" aria-hidden="true">
+  <div id="rocketLabel">My Business Takeoff</div>
+  <div id="path"></div>
+  <div id="trail"></div>
+  <div id="rocket">
+    <svg viewBox="0 0 60 130">
+      <g id="flame"><path d="M22 104 Q30 140 38 104 Z" fill="#ffb347"/><path d="M26 104 Q30 124 34 104 Z" fill="#fff3b0"/></g>
+      <path d="M8 74 L18 62 L18 100 L8 104 Z" fill="#e3732a"/>
+      <path d="M52 74 L42 62 L42 100 L52 104 Z" fill="#c95f1e"/>
+      <path d="M30 4 C44 18 46 40 46 62 L46 100 L14 100 L14 62 C14 40 16 18 30 4 Z" fill="#f4f1ea"/>
+      <path d="M30 4 C44 18 46 40 46 62 L46 100 L34 100 L34 62 C34 40 33 18 30 4 Z" fill="#d9d4c8"/>
+      <path d="M30 4 C37 11 41 20 43 30 L17 30 C19 20 23 11 30 4 Z" fill="#f08a3c"/>
+      <circle cx="30" cy="48" r="7.5" fill="#2c5aa0" stroke="#0d1b2a" stroke-width="2.5"/>
+      <circle cx="28" cy="46" r="2.2" fill="#bfe6ff"/>
+      <rect x="20" y="98" width="20" height="7" rx="2" fill="#3a4654"/>
+      <path d="M30 62 L30 98" stroke="#0d1b2a" stroke-width="1.6" opacity=".25"/>
+    </svg>
+    <div id="stage">On the ground</div>
+  </div>
+</div>
+
+<main>
+  <section class="sec dark center finale" id="pictures" data-stage="Landed on the moon">
+    <h2>Mission status: still climbing</h2>
+    <p class="status">Up to date as of December 2026. Next stop: DECA Provincials.</p>
+    <svg class="moon" viewBox="0 0 200 200" aria-hidden="true">
+      <circle cx="100" cy="100" r="92" fill="#ecebe6"/>
+      <path d="M100 8 A92 92 0 0 1 100 192 A70 92 0 0 0 100 8 Z" fill="#d6d4cd"/>
+      <circle cx="70" cy="62" r="16" fill="#d2d0c8"/><circle cx="68" cy="60" r="12" fill="#c6c4bc"/>
+      <circle cx="128" cy="110" r="22" fill="#d2d0c8"/><circle cx="126" cy="108" r="17" fill="#c6c4bc"/>
+      <circle cx="80" cy="138" r="10" fill="#d2d0c8"/><circle cx="140" cy="56" r="7" fill="#d2d0c8"/><circle cx="54" cy="104" r="6" fill="#d2d0c8"/>
+      <path id="flag" d="M112 18 L112 -6 L130 -1 L112 4" fill="#f08a3c" stroke="#9aa3ad" stroke-width="2" opacity="0"/>
+    </svg>
+  </section>
+  <section class="sec dark center" id="growth" data-stage="Approaching the moon">
+    <h2>Growth and Next Steps</h2>
+    <p>Since the start of the course, I have learned key principles about business, such as target market, psychographics, demographics and how to properly market and advertise a product. I have also learned skills such as confidence, presenting without fear, working under pressure and explaining my ideas in a way people can understand. My biggest strength since starting this course is presenting without fear. Before this course, I couldn't stand up for two minutes in front of 10 people and talk, but now I can talk seamlessly without feeling scared. Something I have to work on is speaking at a speed people can understand. If I can talk slower, I will be able to get my point across better. This course connects to my goals because I want to go to a business university such as Ivey Business School and Rotman. A couple of goals for next year would be qualifying for ICDC and getting 90s in all of my courses.</p>
+  </section>
+  <section class="sec dark" id="skills" data-stage="Deep space">
+    <h2 class="center">Skills for a Business Workplace</h2>
+    <div class="grid3">
+      <div class="card"><h3>Interpersonal</h3><p>I am very skilled at building relationships with my clients, I always talk to them about themselves first, and then I bring up the business and what I need to work on.</p></div>
+      <div class="card"><h3>Employability</h3><p>I collaborate well with my clients on what we both want, I always hit deadlines and I am never late, when something goes wrong I can find a way to fix it and I handle last minute changes very well.</p></div>
+      <div class="card"><h3>Technical</h3><p>I bring skills such as design, I am very good at using Canva and I can create clean and user-friendly interfaces that makes the websites easy to navigate</p></div>
+    </div>
+  </section>
+  <section class="sec dark" id="ict" data-stage="In orbit">
+    <h2 class="center">ICT Self Assessment</h2>
+    <div class="chart"><h3>My ICT skills (1 = beginner, 4 = confident)</h3><div class="bars" id="bars"></div></div>
+    <div class="grid2" id="ictText"></div>
+  </section>
+  <section class="sec dark" id="deca" data-stage="Edge of space">
+    <h2 class="center">DECA</h2>
+    <div class="split">
+      <div class="ring" id="ring"><svg viewBox="0 0 200 200"><circle class="bg" cx="100" cy="100" r="84"/><circle class="fg" id="ringFg" cx="100" cy="100" r="84" stroke-dasharray="527.8" stroke-dashoffset="527.8"/></svg><div><b>93/100</b><span>Case Study</span></div></div>
+      <div><p>I prepared for Regionals by practicing past exams and case studies (business roleplay scenarios) and studying keywords and concepts I could show the judge and explain well. Competing taught me how to operate under pressure, think fast and present clearly and concisely. My instructional area was financial analysis, and I had to explain credit to the judge. I practiced all my finance keywords and concepts right before going in, and I did really well in the end. My goals for Provincials are to score over 90 on both my exam and case study, and to qualify for ICDC.</p></div>
+    </div>
+  </section>
+  <section class="sec dark" id="app" data-stage="High altitude">
+    <h2 class="center">My own app</h2>
+    <div class="split rev">
+      <div><p>The problem Flow solves for students is making healthy habits more fun. Every time you finish an assignment early or do a workout, you get coins, which can be used to buy more features, and Flow tracks your habits and visually shows them to you. The target market is teenagers, specifically high school students who need motivation and help with healthy habits. My two subscription tiers are Plus and Pro, both of which are very cheap because my target market is students. Plus is $2.99, which gives habit history, semester stats and more advanced features. Pro is $3.99, which gives everything in Plus, along with a study planner, a grade tracker with your average in every course, a GPA estimate across your courses and early access to new features. I made it cheap on purpose because I don't want to take money from students who most likely don't have a lot.</p></div>
+      <div class="shot"><img src="img/flow-demo.jpg" alt="Flow app dashboard with the day's classes, tasks due, study level, habits, grades and league"></div>
+    </div>
+  </section>
+  <section class="sec" id="website" data-stage="Above the clouds">
+    <h2 class="center">Taking it outside of the classroom</h2>
+    <div class="label center">Website Creation</div>
+    <div class="split">
+      <div class="shot"><img src="img/hoc.jpg" alt="Homepage of my House of Combat website redesign"></div>
+      <div><p>The old site's problem was that it felt outdated, and as a student at the dojo, I felt I had an obligation to help my instructors fix their site. I reworked it to be more modern and visually appealing, while also keeping the core mechanics and ideas. I fixed the layout, changed the colouring and made the website more responsive. The hardest part about working for a real business was the constant updating and reworking of the website to their liking. On one occasion, I emailed my instructors the new version of the site, and 10 minutes later they already had something they wanted to change. I learned that to become successful, you have to put yourself in your client's shoes and take action without being told. The course concept this connects to is the business course I am in, because it shows how a company's website and image affect whether customers trust it. As of this moment, I am still in the process of finishing the site and putting it online.</p></div>
+    </div>
+  </section>
+  <section class="sec center" id="about" data-stage="Lift-off">
+    <h2>About Me</h2>
+    <p>I am Noah Holako. I am in Grade 9, and the business course I am in is BEM1O1. Business interests me because I have always wanted to become an entrepreneur and create my own company. I would like to graduate from a great business university and start my own company. One thing outside school that shapes how I work is my Brazilian Jiu-Jitsu class. It teaches me several life skills, such as discipline, showing up, practicing, losing and coming back, and never giving up. I love competing in Jiu-Jitsu, and it is my favourite sport. I am in an extracurricular math class, called Russian School of Mathematics (RSM). I've been doing RSM for five years, and it helps me with math courses in my school, calculating numbers for DECA and for helping me think quickly under pressure.</p>
+  </section>
+  <section class="sec hero" id="top" data-stage="On the launch pad">
+    <h1>Noah's Business Portfolio</h1>
+    <span class="tag">Grade 9 Business (BEM1O1) · Scroll up to launch</span>
+    <nav class="menu" aria-label="Sections">
+      <a href="#about">About Me<i><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a>
+      <a href="#website">Website<i><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a>
+      <a href="#app">My App<i><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a>
+      <a href="#deca">DECA<i><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a>
+      <a href="#ict">Assessment<i><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a>
+      <a href="#growth">Growth<i><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a>
+    </nav>
+    <div class="ground"><svg viewBox="0 0 1200 200" preserveAspectRatio="none"><path d="M0 70 C200 30 360 80 560 55 C760 30 940 75 1200 45 L1200 200 L0 200 Z" fill="#a9cf54"/><path d="M0 110 C240 80 420 120 640 100 C860 80 1000 115 1200 95 L1200 200 L0 200 Z" fill="#8cc04a"/><path d="M0 150 C300 130 520 160 760 145 C960 132 1080 150 1200 140 L1200 200 L0 200 Z" fill="#76ad3d"/></svg></div>
+    <span class="hint">&uarr; Scroll up to take off</span>
+  </section>
+</main>
+
+<script>
+{
+  const ict=[
+    ["Website design and building",4,"I've been practicing creating websites for half a year now, and I have greatly improved on the skill."],
+    ["Using AI tools responsibly",4,"I don't let AI take away my thinking, I make AI take my thinking to action."],
+    ["Spreadsheets (formulas, charts)",3,"I know how to operate and use spreadsheets, but I am not proficient at them."],
+    ["Presentations and slide design",3,"I can create visually pleasing presentations, but it is not near perfect and that is something I must improve on."]
+  ];
+  document.getElementById("bars").innerHTML=ict.map(([n,v])=>`<div class="bar"><span>${n}</span><div class="t"><i data-w="${v/4*100}"></i></div><b>${v}/4</b></div>`).join("");
+  document.getElementById("ictText").innerHTML=ict.map(([n,,t])=>`<div><h3>${n}</h3><p>${t}</p></div>`).join("");
+
+  /* stars */
+  const sv=document.getElementById("starSvg");let s=7,st="";
+  const rnd=()=>(s=s*16807%2147483647)/2147483647;
+  for(let i=0;i<140;i++){st+=`<circle cx="${(rnd()*100).toFixed(2)}%" cy="${(rnd()*100).toFixed(2)}%" r="${(rnd()*1.3+.3).toFixed(2)}" fill="#fff" opacity="${(rnd()*.7+.3).toFixed(2)}"/>`}
+  sv.innerHTML=st;
+
+  const sky=document.getElementById("sky"),stars=document.getElementById("stars"),rocket=document.getElementById("rocket"),trail=document.getElementById("trail"),flame=document.getElementById("flame"),stage=document.getElementById("stage"),path=document.getElementById("path"),label=document.getElementById("rocketLabel");
+  const secs=[...document.querySelectorAll("main .sec")];
+  const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let lastY=scrollY,vel=0,ticking=false,ringDone=false,barsDone=false,lastAct=null;
+  const bar=document.getElementById("bar"),barNav=document.getElementById("barNav"),barLinks=[...barNav.querySelectorAll("a")];
+
+  const sizeSky=()=>{sky.style.height=document.documentElement.scrollHeight+"px"};
+  const update=()=>{
+    ticking=false;
+    const h=document.documentElement,max=Math.max(1,h.scrollHeight-innerHeight),p=Math.min(1,Math.max(0,1-scrollY/max));
+    const vh=innerHeight,topY=Math.max(vh*.1,90),botY=vh*.86;
+    const y=botY-(botY-topY)*p;
+    rocket.style.top=y+"px";
+    trail.style.height=Math.max(0,vh*.94-y-vh*.06)+"px";
+    stars.style.opacity=Math.max(0,Math.min(1,(p-.4)/.25));
+    const dark=p>.38;
+    path.style.borderColor=dark?"rgba(255,255,255,.25)":"rgba(13,27,42,.25)";
+    label.style.color=dark?"#fff":"var(--ink)";label.style.opacity=p<.04?1:0;
+    vel=vel*.6+(lastY-scrollY)*.4;lastY=scrollY;
+    const boost=reduce?1:Math.min(2.2,1+Math.abs(vel)/25);
+    flame.style.transform=`scaleY(${p>.985?0:boost})`;
+    rocket.style.transform=`translate(-50%,-50%) rotate(${reduce?0:Math.max(-8,Math.min(8,vel*.25))}deg)`;
+    let cur=secs[0];for(const sc of secs)if(sc.getBoundingClientRect().top<vh*.5)cur=sc;
+    stage.textContent=cur.dataset.stage;
+    document.getElementById("flag").style.opacity=p>.985?1:0;
+    const hero=document.getElementById("top");
+    bar.classList.toggle("show",scrollY<max-hero.offsetHeight*.55);
+    bar.classList.toggle("night",p>.38);
+    const id=cur.id;let act=null;
+    barLinks.forEach(a=>{const on=a.getAttribute("href")==="#"+id;a.classList.toggle("on",on);if(on)act=a});
+    if(act&&act!==lastAct){lastAct=act;const n=barNav;const l=act.offsetLeft-n.clientWidth/2+act.offsetWidth/2;n.scrollTo({left:l,behavior:reduce?"auto":"smooth"})}
+  };
+  const onScroll=()=>{if(!ticking){ticking=true;requestAnimationFrame(update)}};
+  addEventListener("scroll",onScroll,{passive:true});
+  addEventListener("resize",()=>{sizeSky();update()});
+  addEventListener("load",()=>{sizeSky();toBottom();update()});
+  try{history.scrollRestoration="manual"}catch(e){}
+  let userMoved=false;
+  const toBottom=()=>{if(userMoved||location.hash)return;sizeSky();scrollTo({top:document.documentElement.scrollHeight,behavior:"instant"});update()};
+  ["wheel","touchstart","keydown"].forEach(ev=>addEventListener(ev,()=>{userMoved=true},{once:true,passive:true}));
+  document.querySelectorAll("img").forEach(i=>{if(!i.complete)i.addEventListener("load",toBottom)});
+  sizeSky();toBottom();update();
+  requestAnimationFrame(toBottom);setTimeout(toBottom,300);
+  setInterval(()=>{if(Math.abs(vel)>.5){vel*=.5;update()}},120);
+
+  const io=new IntersectionObserver(es=>{for(const e of es){if(!e.isIntersecting)continue;
+    if(e.target.id==="ring"&&!ringDone){ringDone=true;document.getElementById("ringFg").style.strokeDashoffset=527.8*(1-.93)}
+    if(e.target.id==="bars"&&!barsDone){barsDone=true;document.querySelectorAll(".bar .t i").forEach(i=>i.style.width=i.dataset.w+"%")}
+  }},{threshold:.4});
+  io.observe(document.getElementById("ring"));io.observe(document.getElementById("bars"));
+}
+</script>
+</body>
+</html>
