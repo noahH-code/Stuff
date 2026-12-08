@@ -83,6 +83,12 @@ main{position:relative;padding-left:var(--rail)}
 
 /* finale */
 .finale{min-height:90svh;justify-content:center}
+.moon{overflow:visible;cursor:pointer;touch-action:manipulation}
+#flag{cursor:grab}
+#flagIn{transform-origin:0 0}
+#flagIn.pop{animation:pop .45s cubic-bezier(.3,1.6,.5,1)}
+@keyframes pop{0%{transform:scale(0)}100%{transform:scale(1)}}
+.plant{font-size:14.5px;font-weight:700;opacity:.7;margin:6px auto 0}
 .status{font-size:clamp(17px,2vw,20px);opacity:.85;margin-top:-8px}
 .moon{width:min(460px,80vw);margin:20px auto 0;filter:drop-shadow(0 0 60px rgba(255,255,255,.25))}
 .gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px;margin-top:10px}
@@ -170,13 +176,14 @@ main{position:relative;padding-left:var(--rail)}
   <section class="sec dark center finale" id="pictures" data-stage="Landed on the moon">
     <h2>Mission status: still climbing</h2>
     <p class="status">Up to date as of December 2026. Next stop: DECA Provincials.</p>
-    <svg class="moon" viewBox="0 0 200 200" aria-hidden="true">
+    <p class="plant">Click anywhere on the moon to plant your flag</p>
+    <svg class="moon" id="moon" viewBox="0 0 200 200" role="img" aria-label="The moon. Click or tap anywhere on it to plant the flag.">
       <circle cx="100" cy="100" r="92" fill="#ecebe6"/>
       <path d="M100 8 A92 92 0 0 1 100 192 A70 92 0 0 0 100 8 Z" fill="#d6d4cd"/>
       <circle cx="70" cy="62" r="16" fill="#d2d0c8"/><circle cx="68" cy="60" r="12" fill="#c6c4bc"/>
       <circle cx="128" cy="110" r="22" fill="#d2d0c8"/><circle cx="126" cy="108" r="17" fill="#c6c4bc"/>
       <circle cx="80" cy="138" r="10" fill="#d2d0c8"/><circle cx="140" cy="56" r="7" fill="#d2d0c8"/><circle cx="54" cy="104" r="6" fill="#d2d0c8"/>
-      <path id="flag" d="M112 18 L112 -6 L130 -1 L112 4" fill="#f08a3c" stroke="#9aa3ad" stroke-width="2" opacity="0"/>
+      <g id="flag" transform="translate(112 22)"><g id="flagIn"><ellipse cx="0" cy="0" rx="5" ry="1.8" fill="#000" opacity=".18"/><line x1="0" y1="0" x2="0" y2="-30" stroke="#8d96a0" stroke-width="2.2" stroke-linecap="round"/><path d="M1 -30 L21 -25 L1 -19 Z" fill="#f08a3c"/><path d="M1 -30 L21 -25 L11 -24.5 Z" fill="#ffb37a"/></g></g>
     </svg>
   </section>
   <section class="sec dark center" id="growth" data-stage="Approaching the moon">
@@ -279,7 +286,6 @@ main{position:relative;padding-left:var(--rail)}
     rocket.style.transform=`translate(-50%,-50%) rotate(${reduce?0:Math.max(-8,Math.min(8,vel*.25))}deg)`;
     let cur=secs[0];for(const sc of secs)if(sc.getBoundingClientRect().top<vh*.5)cur=sc;
     stage.textContent=cur.dataset.stage;
-    document.getElementById("flag").style.opacity=p>.985?1:0;
     const hero=document.getElementById("top");
     bar.classList.toggle("show",scrollY<max-hero.offsetHeight*.55);
     bar.classList.toggle("night",p>.38);
@@ -293,13 +299,35 @@ main{position:relative;padding-left:var(--rail)}
   addEventListener("load",()=>{sizeSky();toBottom();update()});
   try{history.scrollRestoration="manual"}catch(e){}
   let userMoved=false;
-  const toBottom=()=>{if(userMoved||location.hash)return;sizeSky();scrollTo({top:document.documentElement.scrollHeight,behavior:"instant"});update()};
+  if(location.hash){try{history.replaceState(null,"",location.pathname+location.search)}catch(e){}}
+  const t0=performance.now();
+  const toBottom=()=>{if(userMoved||performance.now()-t0>5000)return;sizeSky();scrollTo({top:document.documentElement.scrollHeight,behavior:"instant"});update()};
   ["wheel","touchstart","keydown"].forEach(ev=>addEventListener(ev,()=>{userMoved=true},{once:true,passive:true}));
   document.querySelectorAll("img").forEach(i=>{if(!i.complete)i.addEventListener("load",toBottom)});
   sizeSky();toBottom();update();
-  requestAnimationFrame(toBottom);setTimeout(toBottom,300);
+  requestAnimationFrame(toBottom);setTimeout(toBottom,300);setTimeout(toBottom,1200);
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(toBottom);
+  const roBody=new ResizeObserver(()=>toBottom());roBody.observe(document.body);
+  ["mousedown","pointerdown"].forEach(ev=>addEventListener(ev,()=>{userMoved=true},{once:true,passive:true}));
   setInterval(()=>{if(Math.abs(vel)>.5){vel*=.5;update()}},120);
 
+
+  /* plant the flag anywhere on the moon */
+  const moon=document.getElementById("moon"),flag=document.getElementById("flag"),flagIn=document.getElementById("flagIn");
+  const FK="noah-flag-spot";
+  const setFlag=(x,y,anim)=>{flag.setAttribute("transform",`translate(${x.toFixed(1)} ${y.toFixed(1)})`);
+    if(anim&&!reduce){flagIn.classList.remove("pop");void flagIn.getBBox();flagIn.classList.add("pop")}};
+  try{const v=JSON.parse(localStorage.getItem(FK)||"null");if(v&&typeof v.x==="number"&&typeof v.y==="number")setFlag(v.x,v.y,false)}catch(e){}
+  const toMoon=e=>{const pt=moon.createSVGPoint();pt.x=e.clientX;pt.y=e.clientY;return pt.matrixTransform(moon.getScreenCTM().inverse())};
+  const clampToMoon=({x,y})=>{const dx=x-100,dy=y-100,d=Math.hypot(dx,dy),r=90;return d>r?{x:100+dx/d*r,y:100+dy/d*r}:{x,y}};
+  let dragging=false,moved=false;
+  moon.addEventListener("pointerdown",e=>{dragging=true;moved=false;moon.setPointerCapture(e.pointerId);
+    const q=toMoon(e);if(Math.hypot(q.x-100,q.y-100)>96&&!flag.contains(e.target)){dragging=false;return}
+    const c=clampToMoon(q);setFlag(c.x,c.y,true)});
+  moon.addEventListener("pointermove",e=>{if(!dragging)return;moved=true;const c=clampToMoon(toMoon(e));setFlag(c.x,c.y,false)});
+  const end=()=>{if(!dragging)return;dragging=false;const m=/translate\(([-\d.]+) ([-\d.]+)\)/.exec(flag.getAttribute("transform"));
+    if(m)try{localStorage.setItem(FK,JSON.stringify({x:+m[1],y:+m[2]}))}catch(e){}};
+  moon.addEventListener("pointerup",end);moon.addEventListener("pointercancel",end);
   const io=new IntersectionObserver(es=>{for(const e of es){if(!e.isIntersecting)continue;
     if(e.target.id==="ring"&&!ringDone){ringDone=true;document.getElementById("ringFg").style.strokeDashoffset=527.8*(1-.93)}
     if(e.target.id==="bars"&&!barsDone){barsDone=true;document.querySelectorAll(".bar .t i").forEach(i=>i.style.width=i.dataset.w+"%")}
